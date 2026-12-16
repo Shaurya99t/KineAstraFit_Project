@@ -104,3 +104,60 @@ async def get_workout_progress(
         weekly_consistency=build_weekly_consistency(logs),
         calories_progress=build_calories_progress(history),
     )
+
+
+@router.get("/workout-progression")
+async def get_workout_progression(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    logs = (
+        db.query(WorkoutLog)
+        .filter(WorkoutLog.user_id == current_user.id)
+        .order_by(WorkoutLog.date.desc(), WorkoutLog.id.desc())
+        .limit(50)
+        .all()
+    )
+    latest_by_exercise = {}
+    for log in logs:
+        name = getattr(log, "exercise", None) or getattr(log, "workout_type", None) or "Workout"
+        if name not in latest_by_exercise:
+            weight = getattr(log, "weight", 0) or 0
+            reps = getattr(log, "reps", 0) or 0
+            sets = getattr(log, "sets", 0) or 0
+            next_weight = round(weight + 2.5, 1) if reps >= 10 and weight > 0 else weight
+            suggestion = (
+                f"Increase to {next_weight} kg for 8-10 reps"
+                if next_weight > weight
+                else "Aim for +1-2 reps with clean form before increasing weight"
+            )
+            latest_by_exercise[name] = {
+                "exercise": name,
+                "last_weight": weight,
+                "last_reps": reps,
+                "last_sets": sets,
+                "suggestion": suggestion,
+            }
+    return {"progressions": list(latest_by_exercise.values())}
+
+
+@router.get("/progress-report")
+async def get_progress_report(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    profile = sync_profile_defaults(get_profile_or_404(db, current_user.id), current_user, db)
+    logs = db.query(WorkoutLog).filter(WorkoutLog.user_id == current_user.id).all()
+    completed = profile.completed_workouts or len(logs)
+    skipped = profile.skipped_workouts or 0
+    streak = calculate_streak_days(logs)
+    return {
+        "completed_workouts": completed,
+        "skipped_workouts": skipped,
+        "streak_days": streak,
+        "summary": (
+            f"You have logged {completed} workouts with a {streak}-day streak "
+            f"and {skipped} missed sessions. "
+            + ("Keep building consistency!" if completed > 0 else "Log your first workout to unlock trend insights.")
+        ),
+    }

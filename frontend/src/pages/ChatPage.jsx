@@ -18,6 +18,8 @@ const starterMessage = {
 
 const suggestedPrompts = [
   "Build today's plan",
+  "20-min home workout (no equipment)",
+  "Budget ₹150/day Indian meals",
   "Fix missed workout",
   "Vegetarian meal plan",
   "High fatigue adjustment",
