@@ -31,7 +31,7 @@ async def signup(user_data: UserCreate, db: Session = Depends(get_db)):
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
-    return new_user
+    return {"id": new_user.id, "email": new_user.email}
 
 
 @router.post("/login", response_model=Token)
