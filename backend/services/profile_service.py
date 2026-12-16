@@ -111,15 +111,15 @@ def sync_profile_defaults(profile: UserProfile, user, db: Session) -> UserProfil
     if not profile.workout_preference:
         profile.workout_preference = "Push / Pull / Legs"
         changed = True
-    if not profile.memory_summary:
+    if hasattr(profile, "memory_summary") and not profile.memory_summary:
         profile.memory_summary = (
             f"User prefers {profile.workout_preference} and is focused on {profile.goal}."
         )
         changed = True
-    if profile.completed_workouts is None:
+    if hasattr(profile, "completed_workouts") and profile.completed_workouts is None:
         profile.completed_workouts = 0
         changed = True
-    if profile.skipped_workouts is None:
+    if hasattr(profile, "skipped_workouts") and profile.skipped_workouts is None:
         profile.skipped_workouts = 0
         changed = True
 

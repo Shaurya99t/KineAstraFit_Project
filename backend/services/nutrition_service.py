@@ -35,17 +35,21 @@ ACTIVITY_MULTIPLIERS = {
 
 
 def calculate_bmr(profile) -> int:
-    return round((10 * profile.weight) + (6.25 * profile.height) - (5 * profile.age) + 5)
+    weight = profile.weight or 70
+    height = profile.height or 170
+    age = profile.age or 25
+    return round((10 * weight) + (6.25 * height) - (5 * age) + 5)
 
 
 def calculate_tdee(profile) -> int:
-    multiplier = ACTIVITY_MULTIPLIERS.get(profile.activity_level.lower(), 1.5)
+    level = (profile.activity_level or "moderate").lower()
+    multiplier = ACTIVITY_MULTIPLIERS.get(level, 1.5)
     return round(calculate_bmr(profile) * multiplier)
 
 
 def build_meal_plan(profile, calories: int) -> list[str]:
-    diet = profile.diet.lower()
-    goal = profile.goal.lower()
+    diet = (profile.diet or "balanced").lower()
+    goal = (profile.goal or "maintenance").lower()
     region = (profile.region or "india").lower()
 
     if region == "india":
@@ -90,7 +94,7 @@ def build_meal_plan(profile, calories: int) -> list[str]:
 def get_nutrition_plan(profile) -> dict:
     bmr = calculate_bmr(profile)
     tdee = calculate_tdee(profile)
-    goal = profile.goal.lower()
+    goal = (profile.goal or "maintenance").lower()
 
     if "fat" in goal:
         calories = tdee - 350
@@ -99,8 +103,9 @@ def get_nutrition_plan(profile) -> dict:
     else:
         calories = tdee
 
-    protein = round(profile.weight * (2.0 if "muscle" in goal else 1.8))
-    fats = round(profile.weight * 0.8)
+    weight = profile.weight or 70
+    protein = round(weight * (2.0 if "muscle" in goal else 1.8))
+    fats = round(weight * 0.8)
     carbs = round((calories - (protein * 4 + fats * 9)) / 4)
 
     return {

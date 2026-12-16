@@ -11,7 +11,6 @@ const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const ChatPage = lazy(() => import("./pages/ChatPage"));
 const WorkoutLoggerPage = lazy(() => import("./pages/WorkoutLoggerPage"));
 const NutritionPage = lazy(() => import("./pages/NutritionPage"));
-const ThreeBackground = lazy(() => import("./components/ThreeBackground"));
 const Shell = lazy(() => import("./components/Shell"));
 
 function AppLoader() {
@@ -85,10 +84,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-transparent text-ink transition-colors duration-300">
-      <Suspense fallback={null}>
-        <ThreeBackground theme={theme} />
-      </Suspense>
+    <div className="relative min-h-screen overflow-hidden bg-slate-50 text-ink transition-colors duration-300 dark:bg-slate-950">
       <div className="pointer-events-none fixed inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-white/25 via-white/5 to-transparent dark:from-slate-950/35 dark:via-slate-950/5" />
       <PageTransition
         theme={theme}

@@ -23,6 +23,7 @@ import ProgressCard from "../components/ProgressCard";
 import { getWorkoutBlueprint } from "../data/workoutBlueprints";
 import { createWorkoutLog, getWorkoutLogs, getWorkoutProgress } from "../services/api";
 import { getErrorMessage } from "../utils/errorHandler";
+import RestTimer from "../components/RestTimer";
 
 const buildInitialForm = () => ({
   exercise_name: "",
@@ -135,6 +136,7 @@ export default function WorkoutLoggerPage() {
 
   return (
     <div className="space-y-6">
+      <RestTimer />
       <motion.section
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

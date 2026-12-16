@@ -75,7 +75,7 @@ def calculate_streak_days(workout_logs: list) -> int:
 def generate_daily_plan(profile, history: list, fatigue: int) -> dict:
     completion_rate = get_completion_rate(profile)
     workout_preference = (profile.workout_preference or "").lower()
-    goal = profile.goal.lower()
+    goal = (profile.goal or "fitness").lower()
     recent_performance = 0
     if history:
         recent_entries = history[-4:]
@@ -101,8 +101,9 @@ def generate_daily_plan(profile, history: list, fatigue: int) -> dict:
 
     calories = _daily_calories(profile, fatigue)
     steps = 11000 if "fat" in goal else 8500
-    water = max(2.5, round(profile.weight * 0.035, 1))
-    protein = round(profile.weight * (2.0 if "muscle" in goal else 1.8))
+    weight = profile.weight or 70
+    water = max(2.5, round(weight * 0.035, 1))
+    protein = round(weight * (2.0 if "muscle" in goal else 1.8))
 
     if (profile.skipped_workouts or 0) >= 2:
         tip = "You missed 2 sessions. Let's reduce load and rebuild consistency."
@@ -126,7 +127,7 @@ def generate_daily_plan(profile, history: list, fatigue: int) -> dict:
 
 def generate_weekly_plan(profile, fatigue: int) -> list[dict]:
     prefers_home = "home" in (profile.workout_preference or "").lower()
-    goal = profile.goal.lower()
+    goal = (profile.goal or "fitness").lower()
 
     base = [
         ("Mon", "Push", "Chest, shoulders, triceps"),
@@ -181,10 +182,13 @@ def build_workout_volume_progress(workout_logs: list) -> list[dict]:
 
 
 def _daily_calories(profile, fatigue: int) -> int:
-    base = round(profile.weight * 28 + profile.height * 3)
-    if "fat" in profile.goal.lower():
+    weight = profile.weight or 70
+    height = profile.height or 170
+    base = round(weight * 28 + height * 3)
+    goal = (profile.goal or "fitness").lower()
+    if "fat" in goal:
         base -= 300
-    elif "muscle" in profile.goal.lower():
+    elif "muscle" in goal:
         base += 250
     if fatigue >= 70:
         base -= 100

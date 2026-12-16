@@ -33,6 +33,7 @@ import {
   getWorkoutProgress,
 } from "../services/api";
 import { getErrorMessage } from "../utils/errorHandler";
+import OnboardingBanner from "../components/OnboardingBanner";
 
 function getWeekStart(date = new Date()) {
   const copy = new Date(date);
@@ -245,6 +246,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <OnboardingBanner profile={profile} onComplete={(updated) => setProfile(updated)} />
       <motion.section
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
