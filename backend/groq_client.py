@@ -92,6 +92,10 @@ def _offline_fallback(prompt: str) -> str:
         if marker in prompt:
             user_part = prompt.split(marker)[-1]
             break
+    else:
+        lines = [l.strip() for l in prompt.splitlines() if l.strip()]
+        if lines:
+            user_part = lines[-1]
     lower = user_part.strip().lower()
 
     if lower in {"hi", "hello", "hey", "hii", "yo"} or len(lower) <= 4:
