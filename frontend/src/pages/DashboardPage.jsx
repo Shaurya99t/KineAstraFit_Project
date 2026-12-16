@@ -34,6 +34,8 @@ import {
 } from "../services/api";
 import { getErrorMessage } from "../utils/errorHandler";
 import OnboardingBanner from "../components/OnboardingBanner";
+import SkeletonCard from "../components/SkeletonCard";
+import MacroRing from "../components/MacroRing";
 
 function getWeekStart(date = new Date()) {
   const copy = new Date(date);
@@ -230,8 +232,9 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="glass-card rounded-[30px] p-8 text-center text-muted">
-        Loading KineAstraFit dashboard...
+      <div className="space-y-6">
+        <SkeletonCard rows={4} />
+        <SkeletonCard rows={3} />
       </div>
     );
   }
@@ -247,6 +250,28 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <OnboardingBanner profile={profile} onComplete={(updated) => setProfile(updated)} />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <MacroRing
+          label="Daily Calories"
+          value={nutrition?.calories || 0}
+          target={nutrition?.tdee || 2200}
+          unit=" kcal"
+          color="#10b981"
+        />
+        <MacroRing
+          label="Protein Target"
+          value={nutrition?.protein || 0}
+          target={nutrition?.protein || 140}
+          unit="g"
+          color="#06b6d4"
+        />
+        <MacroRing
+          label="Workouts Logged"
+          value={logs?.length || 0}
+          target={5}
+          color="#f59e0b"
+        />
+      </div>
       <motion.section
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
