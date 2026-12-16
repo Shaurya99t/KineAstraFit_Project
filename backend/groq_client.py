@@ -140,6 +140,7 @@ def _sync_chat_completion(prompt: str) -> str:
                 return result
         except Exception as exc:
             last_error = f"{name}: {exc}"
+            print(f"[AI_PROVIDER_ERROR] {last_error}")
             continue
 
     if not providers:
