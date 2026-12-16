@@ -3,3 +3,8 @@
 __pycache__/
 dist/
 node_modules/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3

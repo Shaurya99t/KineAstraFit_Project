@@ -97,11 +97,11 @@ def get_nutrition_plan(profile) -> dict:
     goal = (profile.goal or "maintenance").lower()
 
     if "fat" in goal:
-        calories = tdee - 350
+        calories = max(tdee - 350, 1200)
     elif "muscle" in goal:
         calories = tdee + 250
     else:
-        calories = tdee
+        calories = max(tdee, 1200)
 
     weight = profile.weight or 70
     protein = round(weight * (2.0 if "muscle" in goal else 1.8))
