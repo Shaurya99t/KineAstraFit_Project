@@ -104,6 +104,12 @@ def _offline_fallback(prompt: str) -> str:
             "- Ask me for today's workout, meal ideas, or recovery tips.\n"
             "- (Tip: Add a free GROQ_API_KEY, GEMINI_API_KEY, or OPENROUTER_API_KEY in backend/.env for live AI coaching.)"
         )
+    if any(w in lower for w in ["workout", "exercise", "gym", "push", "pull", "legs", "training"]):
+        return (
+            "- Warm up 5-8 mins, then hit 3-4 compound exercises (squats, push-ups, rows, overhead press).\n"
+            "- Aim for 3 sets of 8-12 controlled reps with 60-90s rest between sets.\n"
+            "- Track your weights/reps in Workout Logger to beat your numbers next week."
+        )
     if any(w in lower for w in ["eat", "diet", "food", "meal", "protein", "breakfast", "lunch", "dinner"]):
         return (
             "- Breakfast: Oats or 3-4 egg whites + 1 whole egg (or paneer bhurji) with fruit.\n"
